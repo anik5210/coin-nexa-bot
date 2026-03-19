@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CoinNexa Earn</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Monetag -->
+  <script src='//libtl.com/sdk.js' data-zone='10721994' data-sdk='show_10721994'></script>
+
+  <style>
+    body { font-family: Arial; text-align:center; background:#f2f2f2; }
+    .box { background:#fff; margin:20px; padding:20px; border-radius:10px; }
+    button { padding:12px; background:green; color:white; border:none; }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Balance: <span id="bal">0</span></h2>
+  <button onclick="watchAd()">Watch Ad</button>
+</div>
+
+<script>
+const user = Telegram.WebApp.initDataUnsafe.user?.id || "guest";
+
+async function watchAd(){
+  show_10721994().then(async ()=>{
+
+    let res = await fetch("https://YOUR-SERVER.onrender.com/reward", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ user })
+    });
+
+    let data = await res.json();
+    document.getElementById("bal").innerText = data.balance;
+
+  });
+}
+</script>
+
+</body>
+</html>
