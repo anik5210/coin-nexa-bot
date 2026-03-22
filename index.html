@@ -28,7 +28,7 @@ const user = Telegram.WebApp.initDataUnsafe.user?.id || "guest";
 async function watchAd(){
   show_10721994().then(async ()=>{
 
-    let res = await fetch("https://YOUR-SERVER.onrender.com/reward", {
+    let res = await fetch("https://coin-nexa-bot-production.up.railway.app/reward, {
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ user })
